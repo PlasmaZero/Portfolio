@@ -9,7 +9,7 @@ test('combines category and all search words without case sensitivity', () => {
   assert.deepEqual(matching({ category:'Full-stack', query:'FASTAPI postgres' }),['evhunter']);
   assert.deepEqual(matching({ category:'Games', query:'typescript' }),[]);
   assert.deepEqual(matching({ category:'Full-stack', query:'Python' }),['evhunter']);
-  assert.deepEqual(matching({ category:'All work', query:'  d3.js  ' }),['student-success']);
+  assert.deepEqual(matching({ category:'All work', query:'  d3.js  ' }),['college-comparison','student-success']);
 });
 test('parses a shared URL and falls back safely for an unknown category', () => {
   assert.deepEqual(readProjectState('?category=Data+%26+finance&q=TypeScript'),{category:'Data & finance',query:'TypeScript'});
@@ -17,6 +17,6 @@ test('parses a shared URL and falls back safely for an unknown category', () => 
   assert.equal(readProjectState(`?q=${'x'.repeat(300)}`).query.length,160);
 });
 test('an empty search restores the complete collection or selected category', () => {
-  assert.equal(matching({category:'All work',query:''}).length,8);
+  assert.deepEqual(matching({category:'All work',query:''}),projects.map(project=>project.slug));
   assert.deepEqual(matching({category:'Games',query:''}),['night-shift']);
 });

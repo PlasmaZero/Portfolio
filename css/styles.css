@@ -160,7 +160,7 @@ figure { margin: 0; }
 .project-card:hover .project-visual { border-color: var(--accent); }
 .project-screenshot { background: var(--surface-inset); display: block; }
 .project-screenshot img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; transition: transform 600ms var(--ease); }
-.project-screenshot .visual-caption { color: var(--warning-text); background: #0b0f19ed; padding: 5px 8px; border-radius: 3px; }
+.project-screenshot .visual-caption { color: var(--text); background: #0b0f19ed; padding: 5px 9px; border-radius: 3px; font-size: .7rem; letter-spacing: .04em; }
 .project-visual-link:hover .project-screenshot img { transform: scale(1.035); }
 .project-search { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 20px; }
 .project-search label { font-size: .85rem; color: var(--accent); font-weight: 600; }
@@ -180,10 +180,22 @@ figure { margin: 0; }
 .about-portrait img { display: block; width: 100%; height: auto; aspect-ratio: .96; object-fit: cover; object-position: center 25%; }
 .about-portrait figcaption { padding: 15px 18px; font: .62rem/1.6 ui-monospace,Consolas,monospace; color: var(--accent); }
 .about-portrait figcaption .status-dot { margin-right: 7px; }
-.detail-screen { background: var(--surface-inset); border-radius: 10px; border: 1px solid var(--border); overflow: hidden; }
-.detail-screen > img { display: block; width: 100%; max-height: 680px; object-fit: cover; object-position: top; }
-.detail-screen figcaption { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 22px; color: var(--muted-text); font-size: .74rem; }
-.detail-screen figcaption .text-link { color: var(--accent); font-size: .74rem; }
+.home-projects + .project-spotlight { margin: 32px 0 0; }
+.case-intro, .education-feature { display: grid; align-items: center; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 68px); }
+.case-intro h1 { font-size: clamp(2.6rem, 4.8vw, 4.5rem); }
+.case-intro .project-meta { flex-direction: column; align-items: start; }
+.project-figure, .campus-photo { overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-inset); }
+.project-figure img { display: block; width: 100%; height: auto; }
+.case-intro .project-figure img { aspect-ratio: 16/9; object-fit: cover; object-position: top; }
+.project-figure figcaption, .campus-photo figcaption { padding: 12px 16px; color: var(--muted-text); font-size: .82rem; line-height: 1.5; }
+.project-figure figcaption { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; }
+.project-figure figcaption span { flex: 1 1 15rem; }
+.project-figure figcaption a, .campus-photo a { color: var(--text); text-decoration: underline; text-decoration-color: var(--control-border); }
+.project-figure a:hover, .campus-photo a:hover { color: var(--accent); }
+.project-narrative .project-figure { margin-block: 0 36px; }
+.education-feature { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding-block: clamp(32px, 5vw, 72px); }
+.campus-photo img { display: block; width: 100%; height: auto; }
+.education-copy h2 { margin-block: 12px 26px; }
 .project-context { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 34px; padding-block: 28px; border-bottom: 1px solid var(--border); }
 .project-context p, .project-context a { display: block; margin-top: 8px; font-size: .8rem; line-height: 1.55; }
 .project-context a { color: var(--accent); text-decoration: underline; }
@@ -201,6 +213,8 @@ figure { margin: 0; }
   .profile-snapshot p, .profile-snapshot a { font-size: .8rem; }
 }
 @media (max-width:800px) {
+  .case-intro, .education-feature { grid-template-columns: minmax(0, 1fr); }
+  .education-copy { grid-row: 1; }
   .hero-personal { grid-template-columns: 1fr; gap: 50px; padding-block: 45px 60px; }
   .hero-personal h1 { font-size: clamp(3.2rem,8vw,4.7rem); }
   .hero-personal .hero-intro { max-width: 580px; }
@@ -250,8 +264,5 @@ figure { margin: 0; }
   .spotlight-copy .text-link { margin-top: 18px; }
   .card-focus { font-size: .66rem; margin-top: 17px; }
   .about-portrait figcaption { font-size: .55rem; }
-  .detail-screen > img { max-height: 480px; }
-  .detail-screen figcaption { align-items: start; flex-direction: column; gap: 2px; padding: 12px 15px; font-size: .68rem; }
-  .detail-screen figcaption .text-link { font-size: .68rem; }
   .project-context { grid-template-columns: 1fr; gap: 20px; padding-block: 24px; }
 }

@@ -1,6 +1,43 @@
 // Copy is grounded in the owner's resumes and public repository documentation.
-// GEX uses a repository screenshot in simulation mode; other visuals are schematics.
 export const projects = [
+  {
+    slug: 'night-shift', name: 'Night Shift', subtitle: 'Keep an eye on the machine.', category: 'Game development', filters: ['Games'], type: 'Co-op survival horror prototype', visual: 'game', color: 'lilac', repo: 'Night-Shift---Roblox-Game',
+    stack: ['Luau', 'Roblox Studio', 'Rojo', 'State machines'],
+    media: [{
+      file: 'night-shift-helios.jpg', width: 1672, height: 941,
+      label: 'Concept illustration',
+      alt: 'The SENTINEL hovers beside a red repair terminal in a dim HELIOS-7 corridor.',
+      caption: 'The SENTINEL at HELIOS-7. AI-generated concept illustration.'
+    }],
+    summary: 'Repair a research facility with your crew while the SENTINEL moves whenever everyone looks away.',
+    overview: 'In Night Shift, one player can keep the SENTINEL in sight while another repairs a terminal. The last repair cuts the power. From that moment, the crew has 50 seconds to get back to the elevator.',
+    challenge: 'A terminal needs your attention at the exact moment the corridor does. Players need enough information to decide when to finish a repair, hand it off, or draw the machine away from a teammate.',
+    details: [
+      ['Hand off a repair', 'The work-order display lists rooms with open terminals. Calibration takes several timed checks, and completed stages stay on the panel when a teammate takes over.'],
+      ['Read the SENTINEL', 'An unobstructed sightline freezes the machine. Its visor changes color when it hears a sound or starts a chase. A thrown decoy can lure it away from a repair, but a visible player takes priority.'],
+      ['Get the crew to the elevator', 'Each player has to reach the lift to earn an escape. One survivor advances the crew to the next night. Clearing Night 5 unlocks Overtime, where a failed extraction sends the crew back to Night 1.']
+    ],
+    architecture: ['Player input and crew HUD', 'Server-side round and AI logic', 'Facility and player statistics'],
+    note: 'The source includes a Rojo setup for Roblox Studio, a multi-client playtest guide, and Luau regression checks for calibration timing and round progression.'
+  },
+  {
+    slug: 'college-comparison', name: 'CollegeComparison', subtitle: 'What does a higher college price buy?', category: 'Data visualization', filters: ['Data & finance'], type: 'Collaborative visual analytics capstone', repo: 'CollegeComparison',
+    stack: ['D3.js', 'Python', 'JavaScript', 'pandas', 'scikit-learn'],
+    summary: 'A four-chart dashboard for comparing net price, graduate debt, completion, and earnings across 1,911 U.S. colleges.',
+    overview: 'Matthew Chang and I built this dashboard for our CSE 332 capstone. Pick a group of colleges in one chart and the other three highlight the same schools, so you can follow the group from cost and aid to debt and earnings.',
+    challenge: 'Some schools report earnings but lack debt or completion figures. Each chart shows how many schools have the values it needs, so readers can see who is included in a comparison.',
+    details: [
+      ['Follow a group across charts', 'Drag a box around schools in a scatterplot or select a range on a parallel axis. The dashboard links each school by its College Scorecard ID and updates the group medians and highlights.'],
+      ['Compare costs at different incomes', 'Switch from overall net price to the price reported for lower- or higher-income families. State and public or private filters narrow the comparison to the schools a reader wants to explore.'],
+      ['Find schools with similar profiles', 'A Python pipeline standardizes seven measures and computes principal components. The profile chart keeps the national coordinates fixed as filters change, so a school stays in the same place when the comparison group narrows.']
+    ],
+    architecture: ['College Scorecard archive', 'Python analysis pipeline', 'Four linked D3 views'],
+    note: 'Daniel Zhou and Matthew Chang built this project using the May 2025 College Scorecard archive. The earnings figures describe groups of former students at each institution.',
+    media: [
+      { file: 'college-comparison-overview.jpg', width: 1280, height: 720, label: 'Dashboard screenshot', alt: 'CollegeComparison dashboard showing nationwide cost and debt scatterplots, median net prices by school type, and a parallel coordinates chart.', caption: 'The national view compares 1,911 colleges across four linked charts.' },
+      { file: 'college-comparison-profiles.jpg', width: 1280, height: 720, alt: 'Dashboard filtered to New York, with public colleges highlighted in teal across the cost, profile, group median, and parallel coordinates charts.', caption: 'Selecting public colleges highlights 40 of the 166 New York schools. Colleges with similar costs and outcomes appear near each other in the profile chart.' }
+    ]
+  },
   {
     slug: 'evhunter', name: 'EVHunter', subtitle: 'Making odds easier to compare.', category: 'Full-stack', filters: ['Full-stack', 'Data & finance'], type: 'Full-stack application', visual: 'odds', color: 'mint', repo: 'EVHunter',
     stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'Redis', 'Python', 'TypeScript'],
@@ -14,20 +51,6 @@ export const projects = [
     ],
     architecture: ['Next.js interface', 'FastAPI service', 'PostgreSQL + Redis'],
     note: 'An analytics and manual tracking project. It does not automatically submit bets. The diagram is illustrative, not live odds.'
-  },
-  {
-    slug: 'night-shift', name: 'Night Shift', subtitle: 'A system that knows when you look away.', category: 'Game development', filters: ['Games'], type: 'Roblox survival horror', visual: 'game', color: 'lilac', repo: 'Roblox-Game',
-    stack: ['Lua', 'Roblox', 'Rojo', 'State machines'],
-    summary: 'A code-built research facility, escalating night cycles, and a machine that moves only when unobserved.',
-    overview: 'Night Shift is a Roblox survival horror project set in the HELIOS-7 research facility. The environment, task stations, lighting, and SENTINEL rig are built programmatically rather than assembled by hand.',
-    challenge: 'The game needs a coherent loop: maintain the facility, manage limited resources, watch the hunter, and reach the exit. Multiplayer mechanics also need a clear boundary between player input and authoritative game state.',
-    details: [
-      ['Build the world in code', 'A data-driven map builder creates rooms, task terminals, hiding pods, patrol waypoints, lighting, and player suits.'],
-      ['Give the hunter readable behavior', 'The SENTINEL freezes when observed, investigates noise, and signals its state through its visor, core, and lighting.'],
-      ['Coordinate the night cycle', 'A phase state machine connects preparation, tasks, escape, and failure. Server-timed skill checks, server-authoritative stamina, and persistent statistics support the loop.']
-    ],
-    architecture: ['Client input + HUD', 'Server game state', 'World + persistent stats'],
-    note: 'A Roblox game project. The visual is a facility schematic; it is not a gameplay screenshot. Source and setup instructions are available on GitHub.'
   },
   {
     slug: 'damd-wallet', name: 'DAMD Treasury', subtitle: 'Shared funds. Explicit decisions.', category: 'Blockchain', filters: ['Full-stack'], type: 'Collaborative blockchain prototype', visual: 'wallet', color: 'peach', repo: 'damd-treasury-wallet',
@@ -60,6 +83,12 @@ export const projects = [
   {
     slug: 'gex', name: 'GEX Dashboard', subtitle: 'An options chain, made readable.', category: 'Financial analytics', filters: ['Data & finance', 'Full-stack'], type: 'Streaming analytics dashboard', visual: 'bars', color: 'mint', repo: 'GEX',
     stack: ['TypeScript', 'Node.js', 'Canvas', 'SSE'],
+    media: [{
+      file: 'gex-dashboard.png', width: 2880, height: 3592,
+      alt: 'GEX dashboard showing gamma exposure by strike in simulation mode',
+      label: 'Interface · simulated data',
+      caption: 'GEX Dashboard running in simulation mode.'
+    }],
     summary: 'Options analytics with gamma exposure by strike, gamma-flip levels, and streaming browser updates.',
     overview: 'GEX separates pricing calculations, provider adapters, and the streaming server. The browser visualizes options exposure while the server shares one upstream polling loop per symbol across viewers.',
     challenge: 'An options dashboard needs consistent calculations and clear feed behavior. Multiple viewers should not multiply upstream polling, and stale or failed feeds need to be handled explicitly.',

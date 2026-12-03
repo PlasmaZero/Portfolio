@@ -17,9 +17,9 @@ Open http://127.0.0.1:4173/Portfolio/. The same server also serves the site at i
 ## Pages
 
 - Home, Projects, About, Experience, Resume, and Contact each have their own URL.
-- Eight dedicated project pages include context, implementation details, architecture, and source links where available.
+- Nine dedicated project pages include context, implementation details, architecture, and source links where available.
 - Project search and category filters can be combined. Their state is stored in the URL for sharing and browser Back/Forward navigation. No-match results offer a one-click reset.
-- The Resume page previews and downloads the original Software Engineering and FinTech PDFs.
+- The Resume page previews and downloads the public Software Engineering and FinTech PDFs.
 - Contact uses the owner's verified email and social links. It does not simulate form submission.
 
 ## Editing
@@ -28,7 +28,7 @@ Open http://127.0.0.1:4173/Portfolio/. The same server also serves the site at i
 - `scripts/projects.mjs`: project descriptions, categories, and source repositories.
 - `css/styles.css`: responsive visual design and motion.
 - `js/main.js`: mobile navigation, project filters, PDF preview selection, and email copy.
-- `assets/resumes/`: the two original PDFs supplied by the owner.
+- `assets/resumes/`: the two public resume editions.
 
 Run `npm run build` after changing page or project content and commit the generated HTML along with the sources. CSS and browser JS changes do not need a build. `npm run check` checks all local links, metadata, page titles, nested navigation, and PDF signatures.
 
@@ -36,7 +36,7 @@ Run `npm run build` after changing page or project content and commit the genera
 
 Biographical details and experience come from the owner's October 2026 resumes and profile notes. Project descriptions are grounded in those resumes and public repository documentation. Student Success Analytics is a course project without a linked public source repository. No trading performance, deployment status, or commercial usage is claimed.
 
-The owner-supplied v2 headshot appears on Home and About, without changes to the original image. GEX uses its repository screenshot, clearly labeled as simulation mode. Other project artwork consists of labeled original schematics.
+The owner's headshot appears on Home and About. CollegeComparison includes two screenshots of the running dashboard. GEX shows its interface in simulation mode. The Night Shift illustration depicts the HELIOS-7 facility and is labeled as AI-generated concept art. Other project visuals are schematics. The Stony Brook photograph on About is credited and linked to its source and license in the image caption.
 
 Cross-document View Transitions enhance page navigation in supporting browsers; standard navigation works elsewhere. Scroll reveals and hover effects respect reduced-motion preferences. Navigation, content, source links, contact links, and downloads remain available without JavaScript. The PDF preview selector, search, and filtering are progressive enhancements.
 
