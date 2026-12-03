@@ -91,12 +91,8 @@ const about = `${heading('A LITTLE ABOUT ME', 'At the intersection<br>of <em>log
   ['01','Languages','Python, Java, TypeScript, JavaScript, SQL, C, Solidity, HTML & CSS.'],
   ['02','Applications & systems','React, Next.js, FastAPI, Node.js, REST APIs, ethers.js, and Server-Sent Events.'],
   ['03','Data & delivery','PostgreSQL, Redis, SQLite, pandas, scikit-learn, D3.js, Git, Docker, and GitHub Actions.']
-].map(([num,title,text])=>`<article class="skill-block reveal"><span class="eyebrow">${num}</span><h3>${title}</h3><p>${text}</p></article>`).join('')}</div></section><section class="education-band"><div class="container education-feature">
-  <figure class="campus-photo">
-    <img src="assets/stony-brook-campus.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Fountains and red Stony Brook banners along the Academic Mall, beside the Fine Arts Center">
-    <figcaption>Academic Mall · <a href="https://commons.wikimedia.org/wiki/File:Stony_Brook_University_Academic_Mall_and_Fine_Arts_Center.jpg">© 2023 Kenneth C. Zirkel</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
-  </figure>
-  <div class="education-copy"><div class="eyebrow">Education</div><h2>Stony Brook<br><em>University.</em></h2><p class="education-degree">B.S. in Computer Science &amp; Business Management</p><p>Finance specialization · Expected May 2027</p><p>Coursework includes software engineering, data science, investment analysis, and principles of finance.</p></div>
+].map(([num,title,text])=>`<article class="skill-block reveal"><span class="eyebrow">${num}</span><h3>${title}</h3><p>${text}</p></article>`).join('')}</div></section><section class="education-band"><div class="container education-content">
+  <div><div class="eyebrow">Education</div><h2>Stony Brook<br><em>University.</em></h2></div><div><p class="education-degree">B.S. in Computer Science &amp; Business Management</p><p>Finance specialization · Expected May 2027</p><p>Coursework includes software engineering, data science, investment analysis, and principles of finance.</p></div>
 </div></section>${cta()}`;
 
 const experienceItems = [

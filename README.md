@@ -36,7 +36,7 @@ Run `npm run build` after changing page or project content and commit the genera
 
 Biographical details and experience come from the owner's October 2026 resumes and profile notes. Project descriptions are grounded in those resumes and public repository documentation. Student Success Analytics is a course project without a linked public source repository. No trading performance, deployment status, or commercial usage is claimed.
 
-The owner's headshot appears on Home and About. CollegeComparison includes two screenshots of the running dashboard. GEX shows its interface in simulation mode. The Night Shift illustration depicts the HELIOS-7 facility and is labeled as AI-generated concept art. Other project visuals are schematics. The Stony Brook photograph on About is credited and linked to its source and license in the image caption.
+The owner's headshot appears on Home and About. CollegeComparison includes two screenshots of the running dashboard. GEX shows its interface in simulation mode. The Night Shift illustration depicts the HELIOS-7 facility and is labeled as AI-generated concept art. Other project visuals are schematics.
 
 Cross-document View Transitions enhance page navigation in supporting browsers; standard navigation works elsewhere. Scroll reveals and hover effects respect reduced-motion preferences. Navigation, content, source links, contact links, and downloads remain available without JavaScript. The PDF preview selector, search, and filtering are progressive enhancements.
 
